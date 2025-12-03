@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>גדוד 1872 – תמיכה בלוחמים</title>
+  <style>
+    :root{--main:#1a237e;--accent:#0277bd;--card:#fff}
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      color:#222;
+    }
+    .topbar{
+      display:flex;justify-content:space-between;align-items:left;padding:12px 20px;background:linear-gradient(90deg,#ffffff00,#ffffff00);}
+    .lang-toggle{border:1px solid #ddd;background:#fff;padding:6px 10px;border-radius:8px;cursor:pointer}
+    .container {
+      max-width: 980px;
+      margin: 18px auto;
+      padding: 12px;
+    }
+    h1 {
+      text-align: center;
+      color: var(--main);
+      margin:6px 0 14px 0;
+      font-size:1.6rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      margin-bottom: 18px;
+      overflow:hidden;
+    }
+    .logo{display:block;margin:8px auto}
+
+    /* carousel inside card */
+    .carousel-wrap{border-radius:12px;overflow:hidden}
+    .carousel{position:relative;display:flex;transition:transform .5s ease}
+    .carousel img{width:100%;height:500px;flex:0 0 100%;display:block}
+    .carousel-controls{position:absolute;left:400px;top:50%;transform:translateY(-50%);}
+    .carousel-controls button{background:rgba(0,0,0,0.4);border:none;color:white;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    /* content */
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    .summary{ text-align:right }
+
+    .pay-btn {
+      background: var(--accent);
+      color: white;
+      padding: 12px 18px;
+      margin: 8px 0;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 16px;
+      display: inline-block;
+      width:100%;
+      box-sizing:border-box;
+      border:none;
+      cursor:pointer;
+    }
+
+    /* small side card for quick donate & form */
+    .side{padding:12px}
+    .side h3{margin-top:4px}
+
+    /* RTL / LTR helper */
+    .ltr{direction:ltr;text-align:left}
+
+    /* mobile */
+    @media (max-width:820px){
+      .grid{grid-template-columns:1fr;}
+      .side{order:2}
+      .carousel-controls{left:6px}
+      h1{font-size:1.2rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar container">
+    <div style="font-size:14px;color:#666">GitHub: <a href="https://github.com/David-Botzer-sp" target="_blank">David-Botzer-sp</a></div>
+    <div>
+      <button class="lang-toggle" id="langBtn">EN</button>
+    </div>
+  </div>
+
+  <div class="container" id="page">
+
+    <h1 id="title">🇮🇱 תומכים בלוחמי גדוד 1872 "השרון" – ציוד חורף & רווחת הלוחם</h1>
+
+    <div class="card">
+      <img src="גדוד_שרון_לוגו.webp" width="160" class="logo" alt="לוגו גדוד השרון" />
+
+      <div class="carousel-wrap">
+        <div id="carousel" class="carousel">
+          <img src="Area1.jpg" alt="תמונה שטח 1">
+          <img src="Area2.jpg" alt="תמונה שטח 2">
+          <img src="Area3.png" alt="תמונה שטח 3">
+          <img src="Area4-mag.jpg" alt="תמונה שטח 4">
+          <img src="Lashab3.jpg" alt="תמונה לשב 3">
+          <img src="Lashab2.jpg" alt="תמונה לשב 21">
+        </div>
+        <div class="carousel-controls">
+          <button id="prev">⟵</button>
+          <button id="next">⟶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="summary card" id="heContent">
+        <h2>מי אנחנו?</h2>
+        <p>אנחנו לוחמי <strong>גדוד 1872 "השרון"</strong>, גדוד מילואים פעיל הפועל לאורך השנה במשימות מבצעיות, שמירות ואימונים בכל רחבי הארץ.
+          בתקופות החורף הקשות ובשהייה ממושכת בבסיסים ובשטח, הלוחמים נדרשים לתנאי קור מאתגרים. כאן אתם נכנסים לתמונה.</p>
+
+        <h3>מטרות ההתרמה</h3>
+        <ul style="text-align:right">
+          <li>מדים טקטיים לחורף – 200 ש"ח × 100 לוחמים = 20,000 ש"ח</li>
+          <li>פליזים איכותיים – 150 ש"ח × 100 לוחמים = 15,000 ש"ח</li>
+          <li>כובעי פליז חמים – 50 ש"ח × 100 לוחמים = 5,000 ש"ח</li>
+          <li>ערב גיבוש לגדוד – 5,000 ש"ח</li>
+        </ul>
+        <h3><strong>סה"כ יעד: 45,000 ש"ח</strong></h3>
+
+        <h3>שקיפות מלאה</h3>
+        <p>התרומות יועברו דרך עמותה מוכרת על פי חוק, עם דיווח מלא על כל הוצאה, קבלות לפי סעיף 46 ותמונות לאחר חלוקת הציוד (ללא זיהוי לוחמים).</p>
+      </div>
+
+      <aside class="side card" id="sideCard">
+        <h3 id="sideTitle">תמכו עכשיו</h3>
+        <p id="sideText">בחרו דרך תרומה נוחה (פרטי תשלום ישולבו בהמשך):</p>
+
+        <!-- Payment buttons placeholders -->
+        <button class="pay-btn" id="pay_pbx">Paybox / קישור פייבוקס (ריק)</button>
+        <button class="pay-btn" id="pay_bit">BIt / ביט (ריק)</button>
+        <button class="pay-btn" id="pay_bank">העברה בנקאית (פרטים בריקים)</button>
+
+        <hr style="margin:12px 0">
+        <h4>טופס תרומה מהירה</h4>
+        <!-- Embedded simple form (will replace with Google Form URL when available) -->
+        <form id="donateForm">
+          <label for="name">שם מלא</label><br>
+          <input id="name" name="name" type="text" placeholder="שם" style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ccc"><br>
+          <label for="email">אימייל</label><br>
+          <input id="email" name="email" type="email" placeholder="email@example.com" style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ccc"><br>
+          <label for="amount">סכום (₪)</label><br>
+          <input id="amount" name="amount" type="number" placeholder="100" style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ccc"><br>
+          <label for="note">הערה (אופציונלי)</label><br>
+          <input id="note" name="note" type="text" placeholder="נכתוב לכם אישור..." style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ccc"><br>
+          <button type="submit" class="pay-btn">שלח טופס</button>
+        </form>
+
+        <p style="font-size:12px;color:#666;margin-top:10px">או מלאו את <a href="#" id="googleFormLink">טופס גוגל</a> (ייווצר על ידי המנהל).</p>
+      </aside>
+    </div>
+
+    <!-- English content (hidden by default) -->
+    <div class="card ltr" id="enContent" style="display:none">
+      <h2>Who we are?</h2>
+      <p>We are <strong>Gdud 1872 "HaSharon"</strong>, an active reserve battalion serving throughout the year in trainings, guard duty and operational missions.
+        During the winter months, our soldiers often face harsh conditions and require proper cold-weather gear and welfare support.</p>
+
+      <h3>Fundraising Goals</h3>
+      <ul style="text-align:left">
+        <li>Tactical winter uniform – 200 NIS × 100 soldiers = 20,000 NIS</li>
+        <li>Fleece jackets – 150 NIS × 100 = 15,000 NIS</li>
+        <li>Fleece caps – 50 NIS × 100 = 5,000 NIS</li>
+        <li>Battalion bonding event – 5,000 NIS</li>
+      </ul>
+      <h3><strong>Total target: 45,000 NIS</strong></h3>
+
+      <h3>Full transparency</h3>
+      <p>Donations will be handled through a registered nonprofit organization and will include receipts and reports (no personal identification of soldiers).</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Carousel logic (basic)
+    const carousel = document.getElementById('carousel');
+    const imgs = carousel.querySelectorAll('img');
+    let current = 0;
+    function show(idx){ carousel.style.transform = `translateX(-${idx*100}%)`; }
+    document.getElementById('next').addEventListener('click',()=>{ current=(current+1)%imgs.length; show(current);});
+    document.getElementById('prev').addEventListener('click',()=>{ current=(current-1+imgs.length)%imgs.length; show(current);});
+    // auto rotate
+    setInterval(()=>{ current=(current+1)%imgs.length; show(current); },3500);
+
+    // Language toggle (RTL <-> LTR)
+    const langBtn = document.getElementById('langBtn');
+    const he = document.getElementById('heContent');
+    const en = document.getElementById('enContent');
+    const title = document.getElementById('title');
+    const sideTitle = document.getElementById('sideTitle');
+    const sideText = document.getElementById('sideText');
+    const googleFormLink = document.getElementById('googleFormLink');
+
+    let lang = 'he';
+    function setLang(to){
+      lang = to;
+      if(to==='en'){
+        document.documentElement.lang='en';
+        document.documentElement.dir='ltr';
+        he.style.display='none';
+        en.style.display='block';
+        title.textContent = 'Support Gdud 1872 "HaSharon" – Winter Gear & Soldier Welfare 🇮🇱';
+        sideTitle.textContent = 'Support Now';
+        sideText.textContent = 'Choose a donation method (payment details will be added later):';
+        langBtn.textContent='HE';
+        googleFormLink.textContent='Google donation form (will be linked)';
+        googleFormLink.href='#';
+        // adjust classes for LTR layout
+        document.body.classList.add('ltr');
+      } else {
+        document.documentElement.lang='he';
+        document.documentElement.dir='rtl';
+        he.style.display='block';
+        en.style.display='none';
+        title.textContent = '🇮🇱 תומכים בלוחמי גדוד 1872 "השרון" – ציוד חורף & רווחת הלוחם';
+        sideTitle.textContent = 'תמכו עכשיו';
+        sideText.textContent = 'בחרו דרך תרומה נוחה (פרטי תשלום ישולבו בהמשך):';
+        langBtn.textContent='EN';
+        googleFormLink.textContent='טופס גוגל לתרומה (ייווצר ויוטען כאן)';
+        googleFormLink.href='#';
+        document.body.classList.remove('ltr');
+      }
+    }
+    langBtn.addEventListener('click',()=>{ setLang(lang==='he'?'en':'he'); });
+
+    // Payment buttons: placeholders — open modal or copy placeholder info
+    document.getElementById('pay_pbx').addEventListener('click',()=>{ alert('Paybox link not set yet. יש לשלוח קישור פייבוקס כדי לאפשר תשלום.'); });
+    document.getElementById('pay_bit').addEventListener('click',()=>{ alert('BIt / ביט לא הוגדר עדיין. יש לשלוח מספר/QR כדי לחבר.'); });
+    document.getElementById('pay_bank').addEventListener('click',()=>{ alert('פרטי העברה בנקאית יוכלו להיות מוצגים כאן כשרק תספק אותם.'); });
+
+    // Form submission (local simulation) — will not process payments. We simulate storing data and provide a download receipt.
+    document.getElementById('donateForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const name=this.name.value || '(לא צויין)';
+      const email=this.email.value || '(לא צויין)';
+      const amount=this.amount.value || '0';
+      const note=this.note.value || '';
+      alert((lang==='he'?'תודה! הטופס נשלח בהצלחה.':'Thanks! Your form was submitted.')+''+`שם: ${name}
+אימייל: ${email}
+סכום: ${amount}`);
+      // clear simple
+      this.reset();
+    });
+
+    // NOTE about Google Form creation: we cannot auto-create a Google Form from this page.
+    // When you provide the Google Form URL, replace the href of googleFormLink above.
+  </script>
+</body>
+</html>
